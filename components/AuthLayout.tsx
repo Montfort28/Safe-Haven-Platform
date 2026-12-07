@@ -1,51 +1,46 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import BrandLogo from '@/components/BrandLogo';
 
 type AuthLayoutProps = {
-  title: string;
-  description: string;
   panelTitle: string;
   panelDescription: string;
+  googleLabel: string;
   footer: React.ReactNode;
   children: React.ReactNode;
 };
 
 export default function AuthLayout({
-  title,
-  description,
   panelTitle,
   panelDescription,
+  googleLabel,
   footer,
   children,
 }: AuthLayoutProps) {
   return (
     <main className="auth-page min-h-screen">
-      <header className="auth-header">
-        <Link href="/" aria-label="Safe Haven home" className="auth-brand">
-          <BrandLogo className="h-[76px] w-[190px]" withName />
-        </Link>
-        <Link href="/" className="auth-back-link">
-          <span className="signin-icon auth-back-icon" aria-hidden="true" />
-          Back to home
-        </Link>
-      </header>
-
       <div className="auth-layout">
-        <section className="auth-intro">
-          <div className="auth-intro-copy">
-            <span className="home-section-label">Safe Haven · Find your peace</span>
-            <h1>
-              {title}
-              <span> at your pace.</span>
-            </h1>
-            <p>{description}</p>
-          </div>
-        </section>
-
         <section className="auth-panel" aria-labelledby="auth-panel-title">
+          <Link href="/" aria-label="Safe Haven home" className="auth-panel-brand">
+            <BrandLogo />
+          </Link>
           <h2 id="auth-panel-title">{panelTitle}</h2>
           <p className="auth-panel-intro">{panelDescription}</p>
           {children}
+          <div className="auth-google-divider" aria-hidden="true">
+            <span>or</span>
+          </div>
+          <button className="auth-google-button" type="button" disabled>
+            <Image
+              src="/images/google-icon-transparent.png"
+              alt=""
+              aria-hidden="true"
+              width={17}
+              height={17}
+              unoptimized
+            />
+            <span>{googleLabel}</span>
+          </button>
           <div className="auth-footnote">{footer}</div>
         </section>
       </div>
