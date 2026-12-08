@@ -192,6 +192,14 @@ export default function HomePage() {
           aria-label="A calm space for your wellbeing"
         >
           <Image
+            src="/images/Shadow-transparent.png"
+            alt=""
+            aria-hidden="true"
+            width={735}
+            height={414}
+            className="home-hero-shadow"
+          />
+          <Image
             src="/images/new.png"
             alt="Black-and-white portrait artwork with fine cracks across the face"
             fill
@@ -215,6 +223,11 @@ export default function HomePage() {
       </section>
 
       <section className="home-platforms" aria-label="Mental health platforms">
+        <HomeWave
+          className="home-wave-platforms-top"
+          color="#1B382B"
+          tone="ink"
+        />
         <p className="home-platform-disclaimer">
           <strong>
             Independent platforms offering additional mental health and wellbeing
@@ -230,6 +243,7 @@ export default function HomePage() {
       </section>
 
       <section id="about" className="home-section home-about" data-home-parallax="0.07">
+        <HomeWave className="home-wave-about-top" color="#f3eedc" />
         <div className="home-section-heading">
           <span className="home-section-label">About Safe Haven</span>
           <h2>
@@ -254,7 +268,7 @@ export default function HomePage() {
       </section>
 
       <section id="services" className="home-section home-services" data-home-parallax="0.06">
-        <HomeWave className="home-wave-services-top" color="#dce8d2" />
+        <HomeWave className="home-wave-profile-a" color="#dce8d2" />
         <div className="home-services-heading">
           <div>
             <span className="home-section-label">What you can expect</span>
@@ -361,7 +375,7 @@ export default function HomePage() {
       <HomeFaq />
 
       <section id="contact" className="home-section home-closing" data-home-parallax="0.06">
-        <HomeWave className="home-wave-closing-top" color="#dce8d2" />
+        <HomeWave className="home-wave-profile-a" color="#dce8d2" />
         <div className="home-closing-content">
           <div className="home-closing-art" aria-hidden="true">
             <Image

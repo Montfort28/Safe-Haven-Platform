@@ -122,10 +122,7 @@ export default function HomeFaq() {
       aria-labelledby="home-faq-title"
       data-home-parallax="0.07"
     >
-      <HomeWave
-        className="home-wave-faq-top"
-        color="#f3eedc"
-      />
+      <HomeWave className="home-wave-profile-b" color="#f3eedc" />
       <div className="home-faq-layout">
         <div className="home-faq-intro">
           <span className="home-section-label">A little more clarity</span>

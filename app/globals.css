@@ -502,8 +502,8 @@ body:has(.auth-page) {
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: rgba(252, 249, 234, 0.94);
-  background-image: var(--paper-grain), linear-gradient(rgba(252, 249, 234, 0.94), rgba(252, 249, 234, 0.94));
+  background-color: transparent;
+  background-image: none;
   background-size: 180px 180px, auto;
   background-repeat: repeat, no-repeat;
   border-bottom: 1px solid rgba(0, 103, 50, 0.2);
@@ -858,11 +858,56 @@ body:has(.auth-page) {
 
 .home-hero-art {
   position: relative;
+  isolation: isolate;
   min-width: 0;
   min-height: min(560px, 72vh);
   margin-top: 0;
   overflow: visible;
   transform: translateX(-14px);
+}
+
+.home-hero-art::before {
+  position: absolute;
+  z-index: 0;
+  top: -26%;
+  right: -9%;
+  width: 112%;
+  height: 126%;
+  background-color: transparent;
+  background-image:
+    var(--paper-grain),
+    linear-gradient(
+      to bottom,
+      #dce8d2 0%,
+      #dce8d2 62%,
+      rgba(220, 232, 210, 0.86) 76%,
+      rgba(220, 232, 210, 0.46) 90%,
+      rgba(220, 232, 210, 0) 100%
+    );
+  background-size: 180px 180px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  -webkit-mask-image: url("/images/home-hero-blob-mask.png");
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-image: url("/images/home-hero-blob-mask.png");
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  box-shadow: 0 24px 48px rgba(32, 43, 39, 0.1);
+  content: "";
+  pointer-events: none;
+}
+
+.home-hero-shadow {
+  position: absolute;
+  z-index: 1;
+  left: 2%;
+  bottom: -25%;
+  width: 96%;
+  height: auto;
+  opacity: 0.46;
+  pointer-events: none;
 }
 
 .home-manifest-image {
@@ -872,19 +917,19 @@ body:has(.auth-page) {
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 78%,
-    rgba(0, 0, 0, 0.96) 85%,
-    rgba(0, 0, 0, 0.82) 91%,
-    rgba(0, 0, 0, 0.52) 96%,
+    #000 64%,
+    rgba(0, 0, 0, 0.94) 74%,
+    rgba(0, 0, 0, 0.72) 83%,
+    rgba(0, 0, 0, 0.38) 92%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 78%,
-    rgba(0, 0, 0, 0.96) 85%,
-    rgba(0, 0, 0, 0.82) 91%,
-    rgba(0, 0, 0, 0.52) 96%,
+    #000 64%,
+    rgba(0, 0, 0, 0.94) 74%,
+    rgba(0, 0, 0, 0.72) 83%,
+    rgba(0, 0, 0, 0.38) 92%,
     transparent 100%
   );
   border: 0;
@@ -979,7 +1024,7 @@ body:has(.auth-page) {
   position: relative;
   z-index: 2;
   min-height: 172px;
-  padding: 34px max(24px, calc((100% - 1210px) / 2));
+  padding: 34px max(24px, calc((100% - 1210px) / 2)) 72px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -993,36 +1038,40 @@ body:has(.auth-page) {
 .home-wave {
   position: absolute;
   z-index: 1;
-  top: -63px;
+  top: -36px;
   left: 0;
   width: 100%;
-  height: 64px;
+  height: 36px;
   display: block;
   pointer-events: none;
-  transform: none;
   background-color: var(--wave-color);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath d='M0 40C130 14 255 9 390 21C550 37 675 55 820 45C970 34 1075 13 1200 25V64H0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath d='M0 40C130 14 255 9 390 21C550 37 675 55 820 45C970 34 1075 13 1200 25V64H0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  filter: drop-shadow(0 2px 2px rgba(32, 43, 39, 0.14));
+}
+
+.home-wave-platforms-top {
+  -webkit-mask-image: url("/images/home-hero-platform-edge.png");
+  mask-image: url("/images/home-hero-platform-edge.png");
 }
 
 .home-wave-about-top {
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath d='M0 50C150 29 260 10 420 16C590 23 690 48 840 48C980 48 1090 27 1200 20V64H0Z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath d='M0 50C150 29 260 10 420 16C590 23 690 48 840 48C980 48 1090 27 1200 20V64H0Z'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("/images/home-platform-about-edge.png");
+  mask-image: url("/images/home-platform-about-edge.png");
 }
 
-.home-wave-services-top {
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath d='M0 25C130 8 260 8 390 24C540 43 650 57 800 43C945 30 1065 8 1200 18V64H0Z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath d='M0 25C130 8 260 8 390 24C540 43 650 57 800 43C945 30 1065 8 1200 18V64H0Z'/%3E%3C/svg%3E");
+.home-wave-profile-a {
+  -webkit-mask-image: url("/images/home-hero-platform-edge.png");
+  mask-image: url("/images/home-hero-platform-edge.png");
 }
 
-.home-wave-faq-top {
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath d='M0 42C120 51 245 48 360 34C515 15 640 9 770 20C930 34 1060 56 1200 39V64H0Z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath d='M0 42C120 51 245 48 360 34C515 15 640 9 770 20C930 34 1060 56 1200 39V64H0Z'/%3E%3C/svg%3E");
-}
-
-.home-wave-closing-top {
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath d='M0 28C155 46 285 53 425 40C585 24 700 7 845 14C995 21 1090 44 1200 47V64H0Z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath d='M0 28C155 46 285 53 425 40C585 24 700 7 845 14C995 21 1090 44 1200 47V64H0Z'/%3E%3C/svg%3E");
+.home-wave-profile-b {
+  -webkit-mask-image: url("/images/home-platform-about-edge.png");
+  mask-image: url("/images/home-platform-about-edge.png");
 }
 
 .home-wave-paper {
@@ -2571,8 +2620,10 @@ body:has(.auth-page) button.emergency-support-trigger {
     }
 
     .auth-layout {
-      min-height: auto;
-      padding: 18px 0 30px;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 24px 0;
+      place-items: center;
     }
 
     .auth-panel {
@@ -2722,14 +2773,36 @@ body:has(.auth-page) button.emergency-support-trigger {
     width: 100%;
   }
 
+  .home-hero-art::before {
+    top: -26%;
+    right: -6%;
+    width: 112%;
+    height: 126%;
+  }
+
+  .home-hero-shadow {
+    left: 0;
+    bottom: -25%;
+    width: 100%;
+    opacity: 0.38;
+  }
+
   .home-manifest-image {
     object-fit: contain;
     object-position: center 44%;
     transform: translateY(-50px) scale(1.11);
   }
 
+  .home-wave.home-wave-platforms-top,
+  .home-wave.home-wave-about-top,
+  .home-wave.home-wave-profile-a,
+  .home-wave.home-wave-profile-b {
+    top: -28px;
+    height: 28px;
+  }
+
   .home-platforms {
-    padding: 28px 20px;
+    padding: 28px 20px 56px;
     align-items: center;
     gap: 32px;
   }
@@ -6357,12 +6430,8 @@ body .member-platform-dock .dock-item:focus-visible:not(:disabled) {
 }
 
 .home-header {
-  background-color: var(--brand-cream);
-  background-image:
-    var(--paper-grain),
-    linear-gradient(var(--brand-cream), var(--brand-cream));
-  background-size: 180px 180px, auto;
-  background-repeat: repeat, no-repeat;
+  background-color: transparent;
+  background-image: none;
   border-bottom: 0;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -6377,10 +6446,10 @@ body .member-platform-dock .dock-item:focus-visible:not(:disabled) {
 }
 
 .home-header.is-scrolled {
-  background-color: rgba(252, 249, 234, 0.32);
+  background-color: rgba(252, 249, 234, 0.88);
   background-image:
     var(--paper-grain),
-    linear-gradient(rgba(252, 249, 234, 0.32), rgba(252, 249, 234, 0.32));
+    linear-gradient(rgba(252, 249, 234, 0.88), rgba(252, 249, 234, 0.88));
   background-size: 180px 180px, auto;
   background-repeat: repeat, no-repeat;
   border-bottom: 0;
